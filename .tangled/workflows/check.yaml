@@ -1,0 +1,11 @@
+# The same gates as `just check`, with the tools of flake.lock.
+when:
+  - event: push
+    branch: "**"
+
+engine: microvm
+image: nixos
+
+steps:
+  - name: check
+    command: nix --extra-experimental-features "nix-command flakes" develop --command just check
